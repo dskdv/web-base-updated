@@ -70,7 +70,7 @@ export class Api {
      * @param url Путь, по которому выполняется запрос, он должен быть относительным к this.basePath
      * @param method Метод запроса, по умлочанию `GET`
      * @param body (Опционально) Тело запроса в виде объекта
-     * @id70533735 (@returns) Данные типа `T`, чтобы быть уверенным в том какие данные должны прийти необходимо использовать следующим образом: `this.baseFetch<PostDTO[]>` - данная конструкция означает, что метод `baseFetch` вернёт массив объектов с типом PostDTO
+     * @returns Данные типа `T`, чтобы быть уверенным в том какие данные должны прийти необходимо использовать следующим образом: `this.baseFetch<PostDTO[]>` - данная конструкция означает, что метод `baseFetch` вернёт массив объектов с типом PostDTO
      * @throws Текст ошибки
      */
     async baseFetch<T> (
@@ -96,8 +96,7 @@ export class Api {
             );
         }
 
-        const text = await response.text();
-        return (text ? JSON.parse(text) : undefined) as T;
+        return (await response.json()) as T;
     } 
 
     getPosts(): Promise<PostDTO[]> {
